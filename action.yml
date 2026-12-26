@@ -52,6 +52,13 @@ runs:
         toolchain: ${{ inputs.toolchain }}
         targets: ${{ inputs.target }}
 
+    - name: Install unzip
+      if: runner.os == 'Windows'
+      shell: pwsh
+      run: |
+        choco install unzip --yes --no-progress
+        "$env:ChocolateyInstall\bin" | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+
     - name: install rust dependencies
       uses: taiki-e/install-action@acf70b3a1ed953bccebc8c5d80cfdb16ec8ccc36 # v2
       with:
